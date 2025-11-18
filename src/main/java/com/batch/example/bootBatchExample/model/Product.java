@@ -1,7 +1,7 @@
 package com.batch.example.bootBatchExample.model;
 
 public class Product {
-    private int product_id;
+    private String product_id;
     private String title;
     private String description;
     private String price;
@@ -10,7 +10,7 @@ public class Product {
 
 
 
-    public Product(int product_id, String title, String description, String price, String discount) {
+    public Product(String product_id, String title, String description, String price, String discount) {
         this.product_id = product_id;
         this.title = title;
         this.description = description;
@@ -22,11 +22,11 @@ public class Product {
 
     }
 
-    public int getProduct_id() {
+    public String getProduct_id() {
         return product_id;
     }
 
-    public void setProduct_id(int product_id) {
+    public void setProduct_id(String product_id) {
         this.product_id = product_id;
     }
 

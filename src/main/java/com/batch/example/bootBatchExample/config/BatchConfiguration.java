@@ -33,12 +33,13 @@ public class BatchConfiguration {
     @Bean
     public Step steps(JobRepository jobRepository, DataSourceTransactionManager transactionManager,
                       ItemReader<Product> reader,
-                      ItemProcessor<Product, Product> processor){
+                      ItemProcessor<Product, Product> processor,
+                      ItemWriter<Product> writer){
         return new StepBuilder("Step", jobRepository)
-                .chunk(5,transactionManager)
+                .<Product, Product>chunk(5,transactionManager)
                 .reader(reader)
                 .processor(processor)
-                .writer()
+                .writer(writer)
                 .build();
     }
     @Bean
@@ -60,7 +61,7 @@ public class BatchConfiguration {
     @Bean
     public ItemWriter<Product> itemWriter(DataSource dataSource){
         return new JdbcBatchItemWriterBuilder<Product>()
-                .sql("insert into products(product_id,title,description,discount,discounted_price)values(:product_id, :title, :description, :discount, :discounted_price)")
+                .sql("insert into products(product_id,title,description,price,discount,discounted_price)values(:product_id, :title, :description,:price, :discount, :discounted_price)")
                 .dataSource(dataSource)
                 .beanMapped()
                 .build();
